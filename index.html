@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIMBat-Manager - Gestion Technique & Chantier</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js Library & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>BIMBat</h1>
+                    <span>Manager Pro</span>
+                </div>
+            </div>
+
+            <div class="project-info-brief">
+                <div class="project-title">Résidence Les Lilas</div>
+                <div class="project-subtitle">24 Logements & Crèche</div>
+                <div class="project-phase-badge" id="current-phase-badge">Phase : Exécution</div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard" id="btn-tab-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Tableau de bord</span>
+                </button>
+                <button class="nav-item" data-tab="pdf" id="btn-tab-pdf">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Plans & Calculs</span>
+                </button>
+                <button class="nav-item" data-tab="bim" id="btn-tab-bim">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>Maquette IFC 3D</span>
+                </button>
+                <button class="nav-item" data-tab="billing" id="btn-tab-billing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>Facturation</span>
+                </button>
+                <button class="nav-item" data-tab="site" id="btn-tab-site">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    <span>Chantier & GPA</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JP</div>
+                    <div class="user-details">
+                        <div class="user-name">Jean Prévost</div>
+                        <div class="user-role">Ingénieur Principal</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h2 id="current-tab-title">Tableau de bord</h2>
+                    <p class="breadcrumbs">Accueil / <span id="breadcrumb-active">Tableau de bord</span></p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="badge" id="notifications-count">3</span>
+                    </div>
+                    <div class="date-display" id="date-today">Mardi 9 Juin 2026</div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Body -->
+            <div class="content-body">
+                
+                <!-- 1. DASHBOARD TAB -->
+                <section id="tab-dashboard" class="tab-panel active">
+                    <!-- Workflow Progress Stepper -->
+                    <div class="workflow-stepper card">
+                        <h3>Progression Technique & Phases de l'Ouvrage</h3>
+                        <div class="stepper-track">
+                            <div class="stepper-step completed" id="step-esquisse">
+                                <div class="step-num">1</div>
+                                <div class="step-label">Esquisse</div>
+                                <div class="step-date">Oct 2025</div>
+                            </div>
+                            <div class="stepper-step completed" id="step-apd">
+                                <div class="step-num">2</div>
+                                <div class="step-label">APD</div>
+                                <div class="step-date">Déc 2025</div>
+                            </div>
+                            <div class="stepper-step active" id="step-execution">
+                                <div class="step-num">3</div>
+                                <div class="step-label">Exécution</div>
+                                <div class="step-date">En cours</div>
+                            </div>
+                            <div class="stepper-step" id="step-chantier">
+                                <div class="step-num">4</div>
+                                <div class="step-label">Suivi de Chantier</div>
+                                <div class="step-date">Prévu Juil 2026</div>
+                            </div>
+                            <div class="stepper-step" id="step-gpa">
+                                <div class="step-num">5</div>
+                                <div class="step-label">GPA (Garantie)</div>
+                                <div class="step-date">Prévu 2027</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card card">
+                            <div class="stat-icon icon-blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-title">Plans & Notes validés</span>
+                                <span class="stat-value" id="stat-docs-validated">18 / 24</span>
+                                <div class="stat-progress">
+                                    <div class="progress-bar" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="stat-icon icon-teal">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-title">Réserves BIM Actives</span>
+                                <span class="stat-value" id="stat-bim-anomalies">4</span>
+                                <span class="stat-subtitle">2 urgentes résolues ce jour</span>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="stat-icon icon-purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-title">Facturation globale</span>
+                                <span class="stat-value" id="stat-billed-percent">38.2%</span>
+                                <span class="stat-subtitle">547 500 € HT sur 1.4M €</span>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="stat-icon icon-amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-title">Anomalies GPA ouvertes</span>
+                                <span class="stat-value" id="stat-gpa-pending">2</span>
+                                <span class="stat-subtitle">Délai moyen de résolution : 4j</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Double Column Layout -->
+                    <div class="dashboard-grid">
+                        <!-- Left Column: Project Overview -->
+                        <div class="card grid-span-2">
+                            <h3>Description du Projet & Détails Techniques</h3>
+                            <div class="project-details-layout">
+                                <div class="detail-box">
+                                    <span class="label">Maître d'Ouvrage :</span>
+                                    <span class="value">Habitat Public Métropole</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="label">Type de Projet :</span>
+                                    <span class="value">Mixte (Logement collectif & Petite enfance)</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="label">Surface Habitable (SHAB) :</span>
+                                    <span class="value">2 450 m²</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="label">Budget Prévisionnel :</span>
+                                    <span class="value">4 280 000 € HT</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="label">Structure porteuse :</span>
+                                    <span class="value">Béton armé bas carbone & Ossature Bois (R+3)</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="label">Niveau de Performance :</span>
+                                    <span class="value">RE2020 Seuil 2025 / HQE Exceptionnel</span>
+                                </div>
+                            </div>
+                            <div class="alert-box info mt-2">
+                                <div class="alert-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                </div>
+                                <div class="alert-message">
+                                    <strong>Note de phase :</strong> Les plans d'Exécution de la structure bois (lots 03 Charpente) sont actuellement en cours de visa. Les calculs de ferraillage du radier ont été validés avec la note technique <strong>N-BA-002 Rev2</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Recent Activities -->
+                        <div class="card">
+                            <h3>Flux d'Activité Récent</h3>
+                            <ul class="activity-timeline" id="recent-activities-list">
+                                <li>
+                                    <span class="time">Aujourd'hui, 14:30</span>
+                                    <p><strong>Note de Calcul validée</strong> : Ferraillage poteaux R+1 validé par le Bureau de Contrôle.</p>
+                                </li>
+                                <li>
+                                    <span class="time">Hier, 10:15</span>
+                                    <p><strong>Annotation BIM</strong> : Poteau BA - Zone B3 marqué "Fissure de retrait" par le conducteur de travaux.</p>
+                                </li>
+                                <li>
+                                    <span class="time">05 Juin, 16:45</span>
+                                    <p><strong>Facturation</strong> : La Situation N°2 a été émise et validée pour un montant de 145 200,00 € HT.</p>
+                                </li>
+                                <li>
+                                    <span class="time">03 Juin, 09:00</span>
+                                    <p><strong>Nouveau Plan</strong> : Ajout du plan "PL-EXE-STR-COFFR-N0" (Plan de coffrage RDC).</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PDF & PLANS TAB -->
+                <section id="tab-pdf" class="tab-panel">
+                    <div class="panel-layout">
+                        <!-- Left Panel: Files selector and attributes -->
+                        <div class="control-panel card">
+                            <h3>Dossier de Plan & Notes</h3>
+                            
+                            <div class="form-group">
+                                <label for="select-doc-phase">Filtrer par Phase :</label>
+                                <select id="select-doc-phase">
+                                    <option value="all">Toutes les phases</option>
+                                    <option value="esquisse">Esquisse (ESQ)</option>
+                                    <option value="apd">Avant-Projet Détaillé (APD)</option>
+                                    <option value="execution" selected>Exécution (EXE)</option>
+                                </select>
+                            </div>
+
+                            <div class="doc-list-container">
+                                <h4>Plans Techniques</h4>
+                                <ul class="doc-list" id="pdf-plans-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+
+                                <h4 class="mt-2">Notes de Calcul</h4>
+                                <ul class="doc-list" id="pdf-notes-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+
+                            <!-- Document Properties -->
+                            <div class="doc-details-panel mt-2" id="doc-meta-panel" style="display:none;">
+                                <h4>Fiche Document</h4>
+                                <div class="meta-row"><strong>Réf :</strong> <span id="doc-meta-ref">-</span></div>
+                                <div class="meta-row"><strong>Titre :</strong> <span id="doc-meta-title">-</span></div>
+                                <div class="meta-row"><strong>Version :</strong> <span id="doc-meta-rev">-</span></div>
+                                <div class="meta-row"><strong>Statut :</strong> <span id="doc-meta-status">-</span></div>
+                                <div class="meta-row"><strong>Date :</strong> <span id="doc-meta-date">-</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Canvas Interactive Viewer -->
+                        <div class="viewer-panel card">
+                            <div class="viewer-toolbar">
+                                <div class="toolbar-group">
+                                    <button class="btn btn-secondary" id="btn-pdf-zoom-in" title="Zoom +">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                                    </button>
+                                    <button class="btn btn-secondary" id="btn-pdf-zoom-out" title="Zoom -">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                                    </button>
+                                    <button class="btn btn-secondary" id="btn-pdf-zoom-reset" title="Ajuster">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+                                    </button>
+                                </div>
+
+                                <div class="toolbar-group sep-left">
+                                    <span class="toolbar-label">Calques :</span>
+                                    <label class="checkbox-label"><input type="checkbox" id="layer-structure" checked> Structure</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="layer-fluids" checked> Fluides/CVC</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="layer-electric" checked> Élec</label>
+                                </div>
+
+                                <div class="toolbar-group sep-left" id="pdf-stamp-controls">
+                                    <span class="toolbar-label">Tampons :</span>
+                                    <button class="btn btn-stamp btn-stamp-green" id="btn-stamp-approuve" data-stamp="APPROVED">VISA / VALIDE</button>
+                                    <button class="btn btn-stamp btn-stamp-red" id="btn-stamp-refuse" data-stamp="REJECTED">À CORRIGER</button>
+                                </div>
+                            </div>
+
+                            <div class="pdf-canvas-container" id="pdf-canvas-container">
+                                <canvas id="pdf-canvas"></canvas>
+                                <!-- Floating notification inside PDF -->
+                                <div id="pdf-viewer-toast" class="toast-overlay">Double-cliquez pour appliquer le tampon sélectionné</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. IFC BIM 3D TAB -->
+                <section id="tab-bim" class="tab-panel">
+                    <div class="panel-layout">
+                        <!-- Left Panel: 3D Canvas -->
+                        <div class="viewer-panel card flex-grow-2">
+                            <div class="viewer-toolbar">
+                                <div class="toolbar-group">
+                                    <button class="btn btn-primary" id="btn-bim-mode-orbit" data-mode="orbit">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                        <span>Orbite / Navigation</span>
+                                    </button>
+                                    <button class="btn btn-secondary" id="btn-bim-mode-annotate" data-mode="annotate">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                                        <span>Créer une Annotation 3D</span>
+                                    </button>
+                                </div>
+                                <div class="toolbar-group sep-left">
+                                    <button class="btn btn-secondary" id="btn-bim-reset" title="Réinitialiser vue">Vue Initiale</button>
+                                    <button class="btn btn-secondary" id="btn-bim-toggle-structure" title="Masquer toiture">Masquer Toiture</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Three.js viewport container -->
+                            <div class="canvas-3d-container" id="bim-canvas-container">
+                                <!-- canvas element will be generated by Three.js -->
+                                <div id="bim-loading" class="loading-overlay">
+                                    <div class="spinner"></div>
+                                    <span>Génération géométrique de la maquette IFC...</span>
+                                </div>
+                                <div class="bim-help-tooltip">
+                                    Clic gauche + glisser : Pivoter | Clic droit + glisser : Pan | Molette : Zoom
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Properties & Annotations List -->
+                        <div class="control-panel card">
+                            <!-- Section: Selection Properties -->
+                            <div class="inspector-section" id="bim-inspector-panel">
+                                <h3>Propriétés de l'élément sélectionné</h3>
+                                <div id="bim-inspector-placeholder" class="placeholder-text">
+                                    Cliquez sur un élément de la maquette 3D pour inspecter ses propriétés IFC.
+                                </div>
+                                <div id="bim-inspector-content" style="display: none;">
+                                    <div class="meta-row"><strong>Type IFC :</strong> <span id="bim-prop-ifctype">IfcWallStandardCase</span></div>
+                                    <div class="meta-row"><strong>ID Global :</strong> <span id="bim-prop-guid">3w2_v$tLPEfO6A4J...</span></div>
+                                    <div class="meta-row"><strong>Nom :</strong> <span id="bim-prop-name">Mur Extérieur Béton</span></div>
+                                    <div class="meta-row"><strong>Matériau :</strong> <span id="bim-prop-material">Béton Armé C25/30</span></div>
+                                    <div class="meta-row"><strong>Épaisseur :</strong> <span id="bim-prop-thickness">20 cm</span></div>
+                                    <div class="meta-row"><strong>Volume :</strong> <span id="bim-prop-volume">4.2 m³</span></div>
+                                    <div class="meta-row"><strong>Phase :</strong> <span id="bim-prop-phase" class="badge-accent">Exécution</span></div>
+                                </div>
+                            </div>
+
+                            <hr class="section-divider">
+
+                            <!-- Section: Annotations List -->
+                            <div class="inspector-section">
+                                <div class="header-action-row">
+                                    <h3>Annotations Maquette (BIM Collaboration)</h3>
+                                </div>
+                                <div class="annotations-list-container">
+                                    <ul class="annotation-list-items" id="bim-annotations-list">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+
+                                <!-- Add Annotation Panel (Conditional form) -->
+                                <div class="add-annotation-form mt-2" id="bim-add-anno-panel" style="display: none;">
+                                    <h4>Nouvelle annotation 3D</h4>
+                                    <p class="form-tip">Cliquez d'abord sur la maquette pour positionner l'ancre de l'annotation.</p>
+                                    <div class="form-group">
+                                        <label for="input-anno-title">Titre / Sujet :</label>
+                                        <input type="text" id="input-anno-title" placeholder="Ex: Fissure de retrait">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="select-anno-severity">Gravité :</label>
+                                        <select id="select-anno-severity">
+                                            <option value="info">Information</option>
+                                            <option value="warning" selected>Avertissement</option>
+                                            <option value="error">Erreur / Urgent</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-anno-text">Description :</label>
+                                        <textarea id="input-anno-text" rows="3" placeholder="Description de l'anomalie ou recommandation technique..."></textarea>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button class="btn btn-secondary" id="btn-anno-cancel">Annuler</button>
+                                        <button class="btn btn-primary" id="btn-anno-save">Enregistrer</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. BILLING TAB -->
+                <section id="tab-billing" class="tab-panel">
+                    <div class="billing-container card">
+                        <div class="billing-header-row">
+                            <div>
+                                <h3>Suivi de l'Avancement et Facturation Globale du Projet</h3>
+                                <p class="section-subtitle">Calcul automatique de la situation de travaux en fonction des pourcentages d'avancement constatés.</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-primary" id="btn-billing-invoice-gen">Générer la Situation N°3</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="billing-table">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Désignation du Lot</th>
+                                        <th class="text-right">Montant Marché (€ HT)</th>
+                                        <th class="text-center" style="width: 15%">Avancement Antérieur (%)</th>
+                                        <th class="text-center" style="width: 25%">Avancement Actuel (%)</th>
+                                        <th class="text-right">Situation Antérieure (€)</th>
+                                        <th class="text-right">Situation Actuelle (€)</th>
+                                        <th class="text-right">Montant Situé (€ HT)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billing-items-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Live Recalculations summary -->
+                        <div class="billing-summary-footer mt-2">
+                            <div class="billing-summary-grid">
+                                <div class="summary-box">
+                                    <span class="summary-label">Montant Total Marché :</span>
+                                    <span class="summary-value" id="bill-total-contract">1 380 000,00 €</span>
+                                </div>
+                                <div class="summary-box">
+                                    <span class="summary-label">Montant Cumulé Situé :</span>
+                                    <span class="summary-value" id="bill-cumulated-total">582 400,00 €</span>
+                                </div>
+                                <div class="summary-box">
+                                    <span class="summary-label">Avancement Global :</span>
+                                    <span class="summary-value accent" id="bill-global-percent">42.20 %</span>
+                                </div>
+                            </div>
+                            <div class="billing-summary-calculations mt-2">
+                                <div class="calc-row">
+                                    <span>Situation N°3 brute (Période courante) :</span>
+                                    <span id="bill-period-raw">145 600,00 €</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span>Retenue de garantie (5% sur situation brute) :</span>
+                                    <span class="text-danger" id="bill-retention-deduction">- 7 280,00 €</span>
+                                </div>
+                                <div class="calc-row total-highlight">
+                                    <span>Net à payer HT pour cette situation :</span>
+                                    <span class="text-success" id="bill-net-ht">138 320,00 €</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span>TVA (20.0%) :</span>
+                                    <span id="bill-tva">27 664,00 €</span>
+                                </div>
+                                <div class="calc-row grand-total">
+                                    <span>Montant Net TTC à Mandater :</span>
+                                    <span id="bill-net-ttc">165 984,00 €</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. SITE & GPA TAB -->
+                <section id="tab-site" class="tab-panel">
+                    <div class="dashboard-grid">
+                        <!-- Left Panel: Journal de chantier -->
+                        <div class="card">
+                            <h3>Journal Quotidien de Chantier</h3>
+                            <form id="form-site-diary" class="diary-form">
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <label for="diary-weather">Météo :</label>
+                                        <div class="weather-selector-grid">
+                                            <input type="radio" name="weather" id="w-sun" value="Soleil" checked>
+                                            <label for="w-sun">☀️ Soleil</label>
+
+                                            <input type="radio" name="weather" id="w-cloud" value="Nuageux">
+                                            <label for="w-cloud">⛅ Nuageux</label>
+
+                                            <input type="radio" name="weather" id="w-rain" value="Pluie">
+                                            <label for="w-rain">🌧️ Pluie</label>
+
+                                            <input type="radio" name="weather" id="w-wind" value="Venté">
+                                            <label for="w-wind">💨 Vent</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="diary-workforce">Effectif Total (Compagnons) :</label>
+                                        <input type="number" id="diary-workforce" value="14" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="diary-observations">Observations & Faits Marquants :</label>
+                                    <textarea id="diary-observations" rows="4" placeholder="Ex: Coulage de la dalle R+1 effectué le matin. Retard de livraison du lot menuiserie..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Enregistrer la journée</button>
+                            </form>
+
+                            <hr class="section-divider">
+
+                            <h4>Entrées Précédentes</h4>
+                            <div class="timeline-container">
+                                <ul class="diary-history" id="diary-history-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Garantie de Parfait Achèvement (GPA) -->
+                        <div class="card grid-span-2">
+                            <div class="header-action-row">
+                                <h3>Suivi GPA (Garantie de Parfait Achèvement)</h3>
+                                <button class="btn btn-secondary" id="btn-gpa-toggle-form">Déclarer un désordre GPA</button>
+                            </div>
+
+                            <!-- GPA Form (hidden initially) -->
+                            <div class="add-defect-form mt-2" id="gpa-form-panel" style="display:none;">
+                                <h4>Déclaration de réserves GPA</h4>
+                                <form id="form-gpa-defect">
+                                    <div class="form-row-3">
+                                        <div class="form-group">
+                                            <label for="gpa-title">Désordre :</label>
+                                            <input type="text" id="gpa-title" placeholder="Ex: Infiltration joint d'étanchéité" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="gpa-contractor">Entreprise Concernée :</label>
+                                            <select id="gpa-contractor" required>
+                                                <option value="BATISTEEL (Gros oeuvre)">BATISTEEL (Gros oeuvre)</option>
+                                                <option value="ELECPRO (Électricité)">ELECPRO (Électricité)</option>
+                                                <option value="PLUMBINGCO (Plomberie)">PLUMBINGCO (Plomberie)</option>
+                                                <option value="ETANCH-SUD (Étanchéité)">ETANCH-SUD (Étanchéité)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="gpa-location">Localisation :</label>
+                                            <input type="text" id="gpa-location" placeholder="Ex: Logt 104, Cuisine" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="gpa-severity">Sévérité :</label>
+                                            <select id="gpa-severity" required>
+                                                <option value="Mineure">Mineure</option>
+                                                <option value="Moyenne" selected>Moyenne</option>
+                                                <option value="Critique">Critique (Garantie Décennale)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="gpa-deadline">Date Limite de Levée :</label>
+                                            <input type="date" id="gpa-deadline" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" id="btn-gpa-cancel">Annuler</button>
+                                        <button type="submit" class="btn btn-primary">Enregistrer la réserve</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="table-responsive mt-2">
+                                <table class="gpa-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Description du désordre</th>
+                                            <th>Localisation</th>
+                                            <th>Entreprise</th>
+                                            <th>Sévérité</th>
+                                            <th>Date déclaration</th>
+                                            <th>Échéance</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gpa-defects-tbody">
+                                        <!-- Populated dynamically via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- INVOICE PREVIEW MODAL -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="invoice-modal-box">
+            <div class="invoice-modal-header no-print">
+                <h3>Aperçu de la Situation de Travaux N°3</h3>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-right:6px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        Imprimer
+                    </button>
+                    <button class="btn btn-primary" id="btn-close-invoice-modal">Fermer</button>
+                </div>
+            </div>
+            
+            <!-- Printable Area -->
+            <div class="print-invoice-sheet" id="invoice-print-area">
+                <div class="invoice-title-header">
+                    <div class="company-logo-section">
+                        <h2>BIMBat</h2>
+                        <p>Suivi de Chantier & Ingénierie</p>
+                    </div>
+                    <div class="invoice-meta-section">
+                        <h2>SITUATION DE TRAVAUX</h2>
+                        <p><strong>Situation N° :</strong> 003</p>
+                        <p><strong>Date :</strong> 9 Juin 2026</p>
+                        <p><strong>Période :</strong> Mai - Juin 2026</p>
+                    </div>
+                </div>
+
+                <hr class="print-divider">
+
+                <div class="invoice-address-grid">
+                    <div>
+                        <span class="print-label">Maître de l'Ouvrage :</span>
+                        <p class="print-value"><strong>Habitat Public Métropole</strong></p>
+                        <p class="print-address">12 Rue des Bâtisseurs, 75013 Paris</p>
+                    </div>
+                    <div>
+                        <span class="print-label">Projet :</span>
+                        <p class="print-value"><strong>Résidence Les Lilas</strong></p>
+                        <p class="print-address">Construction de 24 Logements & Crèche Collective</p>
+                        <p class="print-address">Phase : Exécution (EXE)</p>
+                    </div>
+                </div>
+
+                <table class="print-invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Lot</th>
+                            <th>Désignation</th>
+                            <th class="text-right">Montant Marché (€ HT)</th>
+                            <th class="text-center">Avancement (%)</th>
+                            <th class="text-right">Cumul Situé (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="print-invoice-tbody">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+
+                <div class="invoice-total-sheet">
+                    <div class="total-block">
+                        <div class="row">
+                            <span>Total Cumulé Situé HT :</span>
+                            <span id="invoice-print-cumul-ht">0,00 €</span>
+                        </div>
+                        <div class="row">
+                            <span>Moins situations antérieures HT :</span>
+                            <span id="invoice-print-prev-ht">0,00 €</span>
+                        </div>
+                        <div class="row divider">
+                            <span><strong>Situation N°3 Brute HT :</strong></span>
+                            <span id="invoice-print-period-raw">0,00 €</span>
+                        </div>
+                        <div class="row">
+                            <span>Retenue de garantie (5.0%) :</span>
+                            <span id="invoice-print-retention">0,00 €</span>
+                        </div>
+                        <div class="row divider">
+                            <span><strong>Montant Net HT dû :</strong></span>
+                            <span id="invoice-print-net-ht"><strong>0,00 €</strong></span>
+                        </div>
+                        <div class="row">
+                            <span>TVA (20.0%) :</span>
+                            <span id="invoice-print-tva">0,00 €</span>
+                        </div>
+                        <div class="row grand-total-row">
+                            <span>Montant TTC à Régler :</span>
+                            <span id="invoice-print-net-ttc">0,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invoice-signatures">
+                    <div class="signature-box">
+                        <p>Le Mandataire / Entrepreneur</p>
+                        <div class="signature-line"></div>
+                    </div>
+                    <div class="signature-box">
+                        <p>Le Maître d'Œuvre (Visa)</p>
+                        <div class="signature-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Javascript File -->
+    <script src="app.js"></script>
+</body>
+</html>
